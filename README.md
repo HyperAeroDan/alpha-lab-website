@@ -2,8 +2,8 @@
 
 Plain HTML, CSS and one small script. No subscription, framework or database.
 
-- `data/` holds the content that changes: `people.json`, `publications.json`, `news.json`, `research.json`, `site.json` (lab name, contact details, address).
-- `pages/` holds the text of Facilities, Teaching and About.
+- `data/` holds the content that changes: `people.json`, `publications.json`, `news.json`, `research.json`, `equipment.json` (the equipment list on Capabilities), `site.json` (lab name, contact details, address).
+- `pages/` holds the text of Capabilities, Teaching and About.
 - `assets/` holds photos, videos, the font and the styles.
 - `docs/` is the finished website. Never edit it by hand, because each build replaces it.
 

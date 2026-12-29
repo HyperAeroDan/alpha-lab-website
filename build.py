@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 PREVIEW = "--preview" in sys.argv          # preview copies ask search engines to stay away
 load = lambda n: json.loads((ROOT / "data" / f"{n}.json").read_text(encoding="utf-8"))
-site, people, pubs, news, research = map(load, ("site", "people", "publications", "news", "research"))
+site, people, pubs, news, research, equipment = map(load, ("site", "people", "publications", "news", "research", "equipment"))
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 NAV = [("index", "Home"), ("research", "Research"), ("publications", "Publications"), ("team", "Team"),
-       ("facilities", "Facilities"), ("teaching", "Teaching"), ("news", "News"), ("about", "About")]
+       ("capabilities", "Capabilities"), ("teaching", "Teaching"), ("news", "News"), ("about", "About")]
 AREAS = {r["id"]: r["title"] for r in research}
 TYPES = {"journal": "Journal article", "conference": "Conference paper", "patent": "Patent",
          "thesis": "Dissertation", "report": "Report", "preprint": "Preprint"}
@@ -26,7 +26,7 @@ def page(slug, title, desc, body, wide_hero=""):
     extra = '<meta name="robots" content="noindex">' if PREVIEW else ""
     if PREVIEW and home:
         extra += ('<meta name="claude:search" content="Preview of a university research lab website: research areas, publications list with search, '
-                  'team and alumni, facilities, teaching, and news. Black opening photo of green laser light, white pages, red accents. A multi-page academic lab homepage.">')
+                  'team and alumni, facilities and equipment, teaching, and news. Black opening photo of green laser light, white pages, red accents. A multi-page academic lab homepage.">')
     if home:
         extra += '<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "Person", "name": "Daniel R. Cuppoletti", "honorificPrefix": "Dr.",
@@ -156,8 +156,14 @@ def research_page():
     page("research", "Research", "We study hypersonics, propulsion, and aeroacoustics, with laser diagnostics and simulation, for faster flight, better engines, and quieter aircraft.",
          "".join(out) + f'<section class="band dark"><h2>See the flow</h2><div class="vids">{vids}</div></section>')
 
-def static(slug, title, desc):
-    page(slug, title, desc, (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8"))
+def static(slug, title, desc, **fill):
+    body = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
+    for k, v in fill.items(): body = body.replace("{{" + k + "}}", v)
+    page(slug, title, desc, body)
+
+def equip(g):
+    note = f'<p>{e(g["text"])}</p>' if g.get("text") else ""
+    return f'<li><div><h3>{e(g["title"])}</h3>{note}</div><ul>{"".join(f"<li>{e(i)}</li>" for i in g["items"])}</ul></li>'
 
 def item(n):
     t = f'<a href="{e(n["url"])}">{e(n["title"])}</a>' if n.get("url") else e(n["title"])
@@ -178,7 +184,9 @@ if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir()
 shutil.copytree(ROOT / "assets", OUT / "assets")
 home(); research_page(); pub_page(); team_page()
-static("facilities", "Facilities", "Purpose-built rigs give lasers and high-speed cameras a clear view of the flow.")
+static("capabilities", "Capabilities", "Purpose-built facilities, and the lasers, cameras, and sensors to see inside the flow.", equipment="".join(map(equip, equipment)))
+# the page used to be called Facilities: keep old links working
+(OUT / "facilities.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved to Capabilities</title><meta name="robots" content="noindex"><link rel="canonical" href="' + site["url"] + '/capabilities.html"><meta http-equiv="refresh" content="0; url=capabilities.html"></head><body><p>This page is now <a href="capabilities.html">Capabilities</a>.</p></body></html>\n', encoding="utf-8")
 static("teaching", "Teaching", "Courses connect theory to real hardware and real data.")
 static("about", "Dr. Daniel R. Cuppoletti", "Associate Professor of Aerospace Engineering at the University of Cincinnati, and director of the ALPHA Lab.")
 page("news", "News", "Graduations, awards, and press coverage.", f'<section class="band"><ul class="news full">{"".join(map(item, news))}</ul></section>')

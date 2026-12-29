@@ -1,0 +1,25 @@
+[
+{"title": "High-speed particle image velocimetry (PIV)", "text": "Two LaVision systems measure velocity fields at up to 10 kHz.", "items": [
+  "Two Photron Nova S12 high-speed cameras (1 MP)",
+  "Phantom v641 high-speed camera",
+  "Two Photonics dual-cavity Nd:YLF lasers (527 nm, 10 kHz)",
+  "Laskin oil, solid particle, and fog seeders",
+  "Focusing and light sheet optics, and Scheimpflug adapters"]},
+{"title": "High-resolution PIV", "text": "One LaVision system captures fine detail across the flow.", "items": [
+  "Two LaVision CX-16 CMOS cameras (16 MP)",
+  "Quantel Evergreen Nd:YAG laser (200 mJ, up to 15 Hz)",
+  "Focusing and light sheet optics, and Scheimpflug adapters"]},
+{"title": "Infrared imaging", "text": "A high-speed multispectral camera images heat and gas absorption.", "items": [
+  "Telops/Exosens MS M3K infrared camera (320 × 256 InSb detector, 1.5–5.5 µm)",
+  "3,100 Hz at full frame, and up to 100,000 Hz at reduced frame size",
+  "Rotating filter wheel for spectrally filtered measurements",
+  "CI Systems 8-inch extended area blackbody for calibration and absorption measurements"]},
+{"title": "Surface pressure and temperature", "text": "Paints that respond to pressure or temperature map a whole surface at once.", "items": [
+  "ISSI pressure-sensitive paint (PSP) and temperature-sensitive paint (TSP) system"]},
+{"title": "Sensors and data acquisition", "text": "", "items": [
+  "Kulite pressure sensors, pitot-static probes, and thermocouples",
+  "Multiple NI PXI systems for high-speed (kHz) and low-speed data acquisition"]},
+{"title": "Optical tables and positioning", "text": "", "items": [
+  "Multiple optical tables for imaging and laser diagnostics at the wind tunnels",
+  "Multiple Velmex linear traverses for precise positioning"]}
+]

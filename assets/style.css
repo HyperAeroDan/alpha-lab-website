@@ -30,7 +30,7 @@ nav a[aria-current]{border-color:#ff4358}.bar a:hover{color:#ff8a96}
 .grads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
 .placed li{display:grid;grid-template-columns:minmax(0,1fr) 3.2em minmax(0,1.6fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
-.three h2{font-size:22px}.three li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.three h2,.three h3{font-size:22px;margin-bottom:.7em}.three li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
 li[data-t]{padding:14px 0;border-top:1px solid var(--line)}li[data-t] span{display:block}li[data-t] .ttl{font-weight:600;max-width:75ch}.who,.ven{font-size:16px;color:var(--soft)}.who b{color:var(--ink)}li[data-t] .pi{display:inline}li[data-t] .kind{display:inline}.kind:before{content:"· "}
 .plist+p,.news+p{margin-top:18px}
 .news li{padding:14px 0;border-top:1px solid var(--line)}.news p{margin:4px 0 0;font-size:16px}.date,.deg{color:var(--soft);font-size:15px!important}
@@ -46,13 +46,16 @@ input,select{display:block;width:100%;height:46px;margin-top:5px;font:16px Archi
 .area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;align-items:start}.pic img{width:100%;max-height:420px;object-fit:cover}.rel{grid-column:1/-1}.rel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.rel h3{margin-bottom:12px}.spon{font-size:16px}
 .dark{background:#0b0d0c;color:#fff}.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}figure{margin:0}video{width:100%;aspect-ratio:2.4;object-fit:contain;background:#000}figcaption{font-size:16px;margin-top:10px;color:#d5d9d6}
 .fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;align-items:center}.fac img{width:100%}
+.fac h3{font-size:clamp(22px,2.2vw,28px);font-stretch:112%;margin-bottom:.7em}
+.sect{padding-bottom:0}.sect h2{margin-bottom:.4em}.sect p{margin:0}
+.equip{margin-top:28px}.equip>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 56px;padding:22px 0;border-top:1px solid var(--line)}.equip h3{font-size:21px}.equip p{font-size:16px;margin:8px 0 0;color:var(--soft)}.equip ul li{padding:0 0 9px}
 .shots{display:grid;gap:16px}
 dl{margin:20px 0 0}dl div{display:flex;gap:16px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;font-weight:650;text-align:right}
 .courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.courses h3{font-size:22px}.courses .deg{margin:6px 0 12px}
 .tl li{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
 .bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 56px}
 footer{background:#0b0d0c;color:#d5d9d6;display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:28px 48px;font-size:16px}footer strong{color:#fff}footer p{margin:6px 0 0}footer a:hover{color:#ff8a96}
-@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three,.grads,.area,.fac,.courses,.bio,footer{grid-template-columns:minmax(0,1fr)}.rel ul,.people{grid-template-columns:minmax(0,1fr)}.small{grid-template-columns:repeat(2,minmax(0,1fr))}.ug{columns:2}.bio img{max-width:320px}}
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three,.equip>li,.grads,.area,.fac,.courses,.bio,footer{grid-template-columns:minmax(0,1fr)}.rel ul,.people{grid-template-columns:minmax(0,1fr)}.small{grid-template-columns:repeat(2,minmax(0,1fr))}.ug{columns:2}.bio img{max-width:320px}}
 @media(max-width:600px){body{font-size:16px}.brand{padding-block:6px 0}nav{width:100%;gap:18px}.areas,.vids,.small,form{grid-template-columns:minmax(0,1fr)}.year,.full li{grid-template-columns:minmax(0,1fr)}.ug{columns:1}.people img,.ph{width:72px;height:72px}.lead-pi{align-items:flex-start;gap:18px}.placed li{grid-template-columns:minmax(0,1fr) auto}.placed span:last-child{grid-column:1/-1}.hero p{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.go a{transition:background .15s}}
 .brand span{font-weight:400;font-stretch:100%;font-size:15px;margin-left:8px;color:#c3c9c4}
