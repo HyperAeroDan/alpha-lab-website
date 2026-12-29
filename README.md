@@ -12,7 +12,7 @@ Plain HTML, CSS and one small script. No subscription, framework or database.
 2. Run `python3 build.py` (Python 3, nothing to install).
 3. Commit and push. The site updates in a minute or two.
 
-**A student graduates:** in `people.json`, move the entry from `current` to `alumni`, and replace `started` with `completed`. Add `now` for their job.
+**A student graduates:** in `people.json`, move the entry from `current` to `alumni`, and replace `started` with `completed`. Add `now` for their job. Add `thesis_url` to link their thesis or dissertation on OhioLINK (leave out any `session=` part).
 **A new photo:** put a square JPEG in `assets/img/` and add `"photo": "name.jpg"` to the person.
 **A new paper:** add a line to `publications.json`. The research pages and home page pick it up. `areas` can be `aeroacoustics`, `combustion`, `high-speed-flow` or `diagnostics`.
 **A different lab name:** change `name`, `full_name` and `short_name` in `site.json`, then search `pages/` and `build.py` for the old name.

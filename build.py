@@ -119,6 +119,9 @@ def person(p, when):
     deg = p["degree"] + (f', {when}' if when else "") + (f' ({p["note"]})' if p.get("note") else "")
     r = f'<p>{e(p["research"])}</p>' if p.get("research") else ""
     now = f'<p class="now">Now: {e(p["now"])}</p>' if p.get("now") else ""
+    if p.get("thesis_url"):
+        kind = "dissertation" if p["degree"] == "PhD" else "thesis"
+        r += f'<p><a href="{e(p["thesis_url"])}" target="_blank" rel="noopener" aria-label="{e(p["name"])}, {kind} on OhioLINK">Read the {kind}</a></p>'
     return f'<li>{face(p)}<div><h3>{e(p["name"])}</h3><p class="deg">{e(deg)}</p>{r}{now}</div></li>'
 
 def team_page():
