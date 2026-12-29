@@ -8,7 +8,7 @@
 {"name":"Bailey Varga","degree":"PhD","started":"Fall 2026","research":"PIV of supersonic cavity flows"},
 {"name":"Adam Patterson","degree":"MS","started":"Fall 2025","research":"CO₂ Rayleigh scattering for planar quantified boundary layer measurements"},
 {"name":"Emily Boey","degree":"MS","started":"Fall 2025","research":"Distortion superposition with screens and fluidic injection"},
-{"name":"Atishay Jain","degree":"MS","started":"Spring 2026","research":"CFD validation of free shear flow experiments"},
+{"name":"Atishay Jain","degree":"MS","started":"Spring 2026","research":"CFD validation of free shear flow experiments","photo":"jain.jpg"},
 {"name":"Graham Josephson","degree":"MS","started":"Spring 2026","research":"Infrared absorption imaging of unsteady jet in crossflow"},
 {"name":"Ryan Coors","degree":"MS","started":"Fall 2026","research":"Hypersonic inlet scaling and flow control"},
 {"name":"Alex Bell","degree":"MS","started":"Fall 2026","research":"Additively manufactured hypersonic inlet models"}
