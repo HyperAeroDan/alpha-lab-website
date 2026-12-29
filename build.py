@@ -153,8 +153,11 @@ def research_page():
             + video("slot-injection", "Detonation injected through a slot into a cavity in high-speed crossflow.")
             + video("slot-chemi", "CH* emission from a detonation wave exhausting from a slot into a cavity.")
             + video("co2-pulsed", "Pulsed carbon dioxide injection, by high-speed infrared absorption imaging."))
-    page("research", "Research", "We study hypersonics, propulsion, and aeroacoustics, with laser diagnostics and simulation, for faster flight, better engines, and quieter aircraft.",
-         "".join(out) + f'<section class="band dark"><h2>See the flow</h2><div class="vids">{vids}</div></section>')
+    desc = "We study hypersonics, propulsion, and aeroacoustics, with laser diagnostics and simulation, for faster flight, better engines, and quieter aircraft."
+    hero = f'''<header class="hero film"><video id="banner" muted loop playsinline preload="none" poster="assets/img/research-banner-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/research-banner.mp4" type="video/mp4"></video><div><h1>Research</h1><p>{e(desc)}</p></div><button id="film" type="button" hidden>Pause video</button></header>
+<script src="assets/film.js" defer></script>'''
+    page("research", "Research", desc,
+         "".join(out) + f'<section class="band dark"><h2>See the flow</h2><div class="vids">{vids}</div></section>', hero)
 
 def static(slug, title, desc, **fill):
     body = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")

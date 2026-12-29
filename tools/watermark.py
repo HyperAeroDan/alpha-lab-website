@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Protect photos and videos before they go on the site.
 
-  python3 tools/watermark.py ORIGINAL OUTPUT [left|right]
+  python3 tools/watermark.py ORIGINAL OUTPUT [left|right] [video quality: 21 is sharp, 29 is small]
 
 Images (.jpg/.png, needs Pillow) get a small corner credit, ownership and
 "no AI training" details inside the file, and, when the free TrustMark tool is
@@ -59,7 +59,7 @@ def tm():
     except ImportError: return None
     return TrustMark(verbose=False, model_type="Q", encoding_type=TrustMark.Encoding.BCH_5)
 
-def protect(src, out, side="left", hidden=None):
+def protect(src, out, side="left", crf="21", hidden=None):
     src, out = Path(src), Path(out)
     if src.suffix.lower() == ".mp4":
         w, h = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -67,7 +67,7 @@ def protect(src, out, side="left", hidden=None):
         with tempfile.TemporaryDirectory() as t:
             credit(w, h, side).save(f"{t}/m.png")
             subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-i", f"{t}/m.png", "-filter_complex",
-                "[0:v][1:v]overlay=format=auto,format=yuv420p", "-c:v", "libx264", "-crf", "21", "-preset", "slow",
+                "[0:v][1:v]overlay=format=auto,format=yuv420p", "-c:v", "libx264", "-crf", crf, "-preset", "slow",
                 "-movflags", "+faststart", "-an", "-metadata", f"artist={OWNER}", "-metadata", f"copyright={RIGHTS}",
                 "-metadata", f"comment={SITE}", f"{t}/o.mp4"])
             out.write_bytes(Path(f"{t}/o.mp4").read_bytes())
@@ -87,4 +87,4 @@ if __name__ == "__main__":
     else:
         t = None if a[0].endswith(".mp4") else tm()
         if t is None and not a[0].endswith(".mp4"): print("Note: TrustMark is not installed, so no hidden watermark was added.")
-        protect(*a[:3], hidden=t)
+        protect(*a[:4], hidden=t)
