@@ -1,0 +1,38 @@
+[
+ {
+  "id": "combustion",
+  "title": "Hypersonic propulsion and combustion",
+  "image": "cavity.jpg",
+  "alt": "False-color infrared image of a fuel jet flowing over a cavity in a supersonic stream",
+  "lead": "At supersonic speed, fuel has only moments to mix and burn. We study how detonations can light a scramjet and how cavities hold the flame.",
+  "body": "Projects include pulse detonation igniters, detonation amplification through area expansion, fuel ingestion and residence time in cavity flameholders, and hydrogen-enriched gas turbine combustion.",
+  "sponsors": "AFRL, AFOSR, ONR, and NASA"
+ },
+ {
+  "id": "high-speed-flow",
+  "title": "High-speed aerodynamics and flow control",
+  "image": "heat.jpg",
+  "alt": "Cutaway drawings of the HEAT test rig and its windowed nozzle sections",
+  "lead": "Engine inlets and nozzles bend, stretch, and change shape. We measure the flow inside them accurately enough to test the computer models used to design them.",
+  "body": "Work covers shape-transitioning nozzles, converging ducts with pressure gradients, boundary layer control with wall injectors, hypersonic inlets, and turbulence modeling of supersonic jets.",
+  "sponsors": "ONR and GE Aerospace"
+ },
+ {
+  "id": "aeroacoustics",
+  "title": "Aeroacoustics and quiet electric aircraft",
+  "image": "laser.jpg",
+  "alt": "Green laser light revealing swirling smoke around a propeller on a test stand",
+  "lead": "Electric aircraft can carry many propellers, and today's noise models were not built for them. We measure how rotors make noise, alone and together, and turn the data into prediction tools.",
+  "body": "Work in the Advanced Mobility Propulsion (AMP) Lab at UC Digital Futures covers rotor-rotor and rotor-surface interaction, ducted rotors, and scaling from lab tests to full-size aircraft. Earlier research showed how fluidic injection can reduce supersonic jet noise and eliminate shock-associated noise.",
+  "sponsors": "NASA, Ohio Department of Transportation, and industry partners"
+ },
+ {
+  "id": "diagnostics",
+  "title": "Imaging and laser diagnostics",
+  "image": "detonation.jpg",
+  "alt": "Two high-speed images of a detonation leaving a tube, one schlieren and one false-color",
+  "lead": "Many of these flows last thousandths of a second. We develop imaging methods that can see them.",
+  "body": "Techniques include particle image velocimetry (PIV), schlieren, high-speed infrared imaging, and spectroscopy. Machine learning corrects PIV data where particles lag behind the flow through shock waves.",
+  "sponsors": ""
+ }
+]
