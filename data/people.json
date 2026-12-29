@@ -15,7 +15,7 @@
 ],
 "alumni": [
 {"name":"Vincent Onoja","degree":"PhD","completed":"Fall 2026","research":"Laser-based velocity measurements inside shape-transitioning nozzles","photo":"onoja.jpg"},
-{"name":"Peter Sorensen","degree":"PhD","completed":"Spring 2026","research":"Rotor-rotor interaction noise for electric aircraft","photo":"sorensen.jpg","now":"HMMH Consulting"},
+{"name":"Peter Sorensen","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin1778863427110149&clear=10","degree":"PhD","completed":"Spring 2026","research":"Rotor-rotor interaction noise for electric aircraft","photo":"sorensen.jpg","now":"HMMH Consulting"},
 {"name":"Dilip Kalagotla","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin175810654408698&clear=10","degree":"PhD","completed":"Summer 2025","research":"Deep-learning correction of particle velocity data in shock-dominated flow","now":"Postdoctoral Researcher, University of Michigan"},
 {"name":"Kalyani Bhide","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin1746702767759525&clear=10","degree":"PhD","completed":"Spring 2025","research":"Turbulence modeling of supersonic rectangular jets","now":"Modine Manufacturing"},
 {"name":"Matt Boller","degree":"MS","completed":"Fall 2026","research":"Simulation of scramjet cavity flameholders"},
