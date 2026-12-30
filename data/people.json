@@ -2,15 +2,15 @@
 "current": [
 {"name":"Ben Millard","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin1659518276531766&clear=10","degree":"PhD","note":"MS 2022","started":"Fall 2022","research":"Detonation amplification and supersonic cavity flameholders"},
 {"name":"Keerthan Ganeshan","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin172123270314926&clear=10","degree":"PhD","note":"MS 2024","started":"Fall 2024","research":"Coaxial flow transport in shape-transitioning nozzles"},
-{"name":"Chris Turner","degree":"PhD","started":"Fall 2024","research":"Scramjet fuel tailoring and cavity scaling"},
+{"name":"Chris Turner","photo":"turner.jpg","degree":"PhD","started":"Fall 2024","research":"Scramjet fuel tailoring and cavity scaling"},
 {"name":"Eduardo Webster Rachid","degree":"PhD","started":"Fall 2025","research":"Rotor-surface interaction noise"},
 {"name":"Slade Brooks","thesis_url":"https://etd.ohiolink.edu/acprod/odb_etd/r/etd/search/10?p10_accession_num=ucin1787577302727405&clear=10","degree":"PhD","note":"MS 2026","started":"Fall 2026","research":"Open-rotor propulsion airframe aeroacoustics"},
 {"name":"Bailey Varga","degree":"PhD","started":"Fall 2026","research":"PIV of supersonic cavity flows"},
-{"name":"Adam Patterson","degree":"MS","started":"Fall 2025","research":"CO₂ Rayleigh scattering for planar quantified boundary layer measurements"},
+{"name":"Adam Patterson","photo":"patterson.jpg","degree":"MS","started":"Fall 2025","research":"CO₂ Rayleigh scattering for planar quantified boundary layer measurements"},
 {"name":"Emily Boey","degree":"MS","started":"Fall 2025","research":"Distortion superposition with screens and fluidic injection"},
 {"name":"Atishay Jain","degree":"MS","started":"Spring 2026","research":"CFD validation of free shear flow experiments","photo":"jain.jpg"},
 {"name":"Graham Josephson","degree":"MS","started":"Spring 2026","research":"Infrared absorption imaging of unsteady jet in crossflow"},
-{"name":"Ryan Coors","degree":"MS","started":"Fall 2026","research":"Hypersonic inlet scaling and flow control"},
+{"name":"Ryan Coors","photo":"coors.jpg","degree":"MS","started":"Fall 2026","research":"Hypersonic inlet scaling and flow control"},
 {"name":"Alex Bell","degree":"MS","started":"Fall 2026","research":"Additively manufactured hypersonic inlet models"}
 ],
 "alumni": [
