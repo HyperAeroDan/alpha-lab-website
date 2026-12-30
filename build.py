@@ -190,7 +190,7 @@ home(); research_page(); pub_page(); team_page()
 static("capabilities", "Capabilities", "Purpose-built facilities, and the lasers, cameras, and sensors to see inside the flow.", equipment="".join(map(equip, equipment)))
 # the page used to be called Facilities: keep old links working
 (OUT / "facilities.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved to Capabilities</title><meta name="robots" content="noindex"><link rel="canonical" href="' + site["url"] + '/capabilities.html"><meta http-equiv="refresh" content="0; url=capabilities.html"></head><body><p>This page is now <a href="capabilities.html">Capabilities</a>.</p></body></html>\n', encoding="utf-8")
-static("teaching", "Teaching", "Courses connect theory to real hardware and real data.")
+static("teaching", "Teaching", "Courses that connect theory to real hardware and real data.")
 static("about", "Dr. Daniel R. Cuppoletti", "Associate Professor of Aerospace Engineering at the University of Cincinnati, and director of the ALPHA Lab.")
 page("news", "News", "Graduations, awards, and press coverage.", f'<section class="band"><ul class="news full">{"".join(map(item, news))}</ul></section>')
 page("404", "Page not found", "That page does not exist. Use the menu above to find what you need.", "")
