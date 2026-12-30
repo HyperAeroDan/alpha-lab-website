@@ -121,7 +121,7 @@ def person(p, when):
     now = f'<p class="now">Now: {e(p["now"])}</p>' if p.get("now") else ""
     if p.get("thesis_url"):
         kind = "MS thesis" if p.get("started") else "dissertation" if p["degree"] == "PhD" else "thesis"
-        r += f'<p><a href="{e(p["thesis_url"])}" target="_blank" rel="noopener" aria-label="{e(p["name"])}, {kind} on OhioLINK">Read the {kind}</a></p>'
+        r += f'<p><a href="{e(p["thesis_url"])}" target="_blank" rel="noopener" aria-label="Read the {kind} by {e(p["name"])} on OhioLINK">Read the {kind}</a></p>'
     return f'<li>{face(p)}<div><h3>{e(p["name"])}</h3><p class="deg">{e(deg)}</p>{r}{now}</div></li>'
 
 def team_page():
