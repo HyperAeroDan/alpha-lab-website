@@ -66,3 +66,7 @@ footer{background:#0b0d0c;color:#d5d9d6;display:grid;grid-template-columns:2fr 1
 .film:after{background:linear-gradient(#05070600 10%,#050706b0 55%,#050706f0 92%)}.film div{padding-right:max(180px,5vw)}
 .film button{position:absolute;z-index:2;right:max(16px,5vw,calc((100% - 1240px)/2));bottom:48px;min-height:44px;padding:0 16px;font:600 16px Archivo,sans-serif;color:#fff;background:#050706b0;border:1.5px solid #fff;cursor:pointer}.film button:hover{background:#fff;color:#111}
 @media(max-width:600px){.film{display:block}.film div{padding:150px 16px 84px}.film button{right:auto;left:16px;bottom:24px}}
+.still{min-height:clamp(340px,38vw,620px)}
+.index .film:after{background:linear-gradient(90deg,#050706b8,#05070670 50%,#05070600 85%),linear-gradient(#05070600 10%,#05070690 55%,#050706f0 92%)}
+@media(max-width:900px){.index .film:after{background:linear-gradient(#05070620,#050706a8 28%,#050706c8 60%,#050706f0 92%)}}
+.film{overflow:hidden}.film:after{inset:-1px}

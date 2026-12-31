@@ -26,7 +26,7 @@ def page(slug, title, desc, body, wide_hero=""):
     extra = '<meta name="robots" content="noindex">' if PREVIEW else ""
     if PREVIEW and home:
         extra += ('<meta name="claude:search" content="Preview of a university research lab website: research areas, publications list with search, '
-                  'team and alumni, facilities and equipment, teaching, and news. Black opening photo of green laser light, white pages, red accents. A multi-page academic lab homepage.">')
+                  'team and alumni, facilities and equipment, teaching, and news. Opening video of lab experiments, white pages, red accents. A multi-page academic lab homepage.">')
     if home:
         extra += '<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "Person", "name": "Daniel R. Cuppoletti", "honorificPrefix": "Dr.",
@@ -141,6 +141,11 @@ def team_page():
 def video(name, cap):
     return f'<figure><video src="assets/video/{name}.mp4" poster="assets/img/{name}-poster.jpg" controls muted loop playsinline preload="none"></video><figcaption>{e(cap)}</figcaption></figure>'
 
+# ---- opening banners: the video is on Home, the photo is on Research
+PHOTO = '<img src="assets/img/laser.jpg" alt="Green laser light revealing swirling smoke around a propeller on a test stand">'
+FILM = '<video id="banner" muted loop playsinline preload="none" poster="assets/img/research-banner-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/research-banner.mp4" type="video/mp4"></video>'
+FILM_BUTTON = '<button id="film" type="button" hidden>Pause video</button><script src="assets/film.js" defer></script>'
+
 def research_page():
     out = []
     for i, r in enumerate(research):
@@ -154,8 +159,7 @@ def research_page():
             + video("slot-chemi", "CH* emission from a detonation wave exhausting from a slot into a cavity.")
             + video("co2-pulsed", "Pulsed carbon dioxide injection, by high-speed infrared absorption imaging."))
     desc = "We study hypersonics, propulsion, and aeroacoustics, with laser diagnostics and simulation, for faster flight, better engines, and quieter aircraft."
-    hero = f'''<header class="hero film"><video id="banner" muted loop playsinline preload="none" poster="assets/img/research-banner-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/research-banner.mp4" type="video/mp4"></video><div><h1>Research</h1><p>{e(desc)}</p></div><button id="film" type="button" hidden>Pause video</button></header>
-<script src="assets/film.js" defer></script>'''
+    hero = f'''<header class="hero still">{PHOTO}<div><h1>Research</h1><p>{e(desc)}</p></div></header>'''
     page("research", "Research", desc,
          "".join(out) + f'<section class="band dark"><h2>See the flow</h2><div class="vids">{vids}</div></section>', hero)
 
@@ -174,7 +178,7 @@ def item(n):
     return f'<li><p class="date">{e(n["date"])}{src}</p><h3>{t}</h3><p>{e(n["text"])}</p></li>'
 
 def home():
-    hero = f'''<header class="hero"><img src="assets/img/laser.jpg" alt="Green laser light revealing swirling smoke around a propeller on a test stand"><div><h1>{e(site["name"])}</h1><p class="full-name">{e(site["full_name"])}</p><p>{e(site["description"])}</p><p class="go"><a href="research.html">Explore the research</a><a href="team.html">Meet the team</a></p></div></header>'''
+    hero = f'''<header class="hero film">{FILM}<div><h1>{e(site["name"])}</h1><p class="full-name">{e(site["full_name"])}</p><p>{e(site["description"])}</p><p class="go"><a href="research.html">Explore the research</a><a href="team.html">Meet the team</a></p></div>{FILM_BUTTON}</header>'''
     areas = "".join(f'<li><a href="research.html#{r["id"]}"><img src="assets/img/{r["image"]}" alt="" loading="lazy"><h3>{e(r["title"])}</h3></a><p>{e(r["lead"])}</p></li>' for r in research)
     placed = "".join(f'<li><b>{e(p["name"])}</b><span>{e(p["degree"])}</span><span>{e(p["now"])}</span></li>' for p in people["alumni"] if p.get("now"))
     recent = "".join(map(pub, [p for p in pubs if p["type"] == "journal"][:4]))
